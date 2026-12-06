@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VDX: One vessel, one profile</title>
+  <meta name="description" content="VDX (Vessel Data eXchange) is the open SMDG standard for describing a container vessel once, in one file that terminals, carriers and planning systems can all read and check.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://smdg-org.github.io/vdx/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VDX: One vessel, one profile">
+  <meta property="og:description" content="The open SMDG standard for exchanging container vessel profiles. Version 1.0 planned for December 2026.">
+  <meta property="og:url" content="https://smdg-org.github.io/vdx/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23132247'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='2'%3E%3Crect x='6' y='7' width='8' height='8'/%3E%3Crect x='18' y='7' width='8' height='8'/%3E%3Crect x='6' y='18' width='8' height='8'/%3E%3C/g%3E%3Crect x='18' y='18' width='8' height='8' fill='%23E30613'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <aside class="draft-banner" aria-label="Draft notice"><p>Draft for review. Not yet announced; content is being confirmed with the SMDG VDX Working Group.</p></aside>
+
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <a href="https://smdg.org"><img class="brand__logo" src="assets/smdg-logo.png" alt="SMDG" width="168" height="40"></a>
+      <span class="brand__divider" aria-hidden="true"></span>
+      <a class="brand" href="#top">
+        <span class="brand__name"><span class="brand__vdx">VDX</span><span class="brand__full">Vessel Data eXchange</span></span>
+      </a>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="Sections">
+    <div class="wrap">
+      <ul>
+        <li><a href="#what">What VDX is</a></li>
+        <li><a href="#benefits">Who benefits</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#lifecycle">Shipyard to stowage plan</a></li>
+        <li><a href="#profile">What's in a profile</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#implementers">For implementers</a></li>
+        <li><a href="#involved">Get involved</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <p class="hero__kicker">The Vessel Data eXchange standard from SMDG</p>
+          <h1 id="hero-title">One vessel, one profile.</h1>
+          <p class="hero__lede">Describe a container vessel once, in one open file every terminal, carrier and planning system can read and check.</p>
+          <p class="chip">Version 1.0 · December 2026</p>
+          <div class="cta-row">
+            <a class="btn btn--primary" href="https://github.com/smdg-org/vdx-specification">Specification (public at 1.0)</a>
+            <p class="soon"><b>White paper</b> · coming December 2026</p>
+          </div>
+        </div>
+        <figure class="hero__figure" aria-labelledby="bay-title">
+          <figcaption>
+            <ol class="hero__legend">
+              <li>Drawing</li>
+              <li>Ship</li>
+              <li>Profile</li>
+            </ol>
+          </figcaption>
+          <svg class="bay" viewBox="0 0 500 670" role="img" aria-labelledby="bay-title" aria-describedby="bay-desc">
+            <title id="bay-title">One container bay, from drawing to ship to VDX profile</title>
+            <desc id="bay-desc">A cross-section of a container ship seen from astern, in three phases: a construction drawing with grid, centreline and dimension lines; the built hull with hatch covers and empty stack positions in the hold and on deck; and the VDX profile, with tiers and rows numbered. One deck stack, row 08, is outlined in red and shown as a profile card: row 08, on deck, tiers 82 to 88, with lines for its stack weight limit, height limit and reefer plugs.</desc>
+            <defs><pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" class="bp-gridline"/></pattern></defs>
+            <g class="bp-layer" aria-hidden="true">
+            <rect x="0" y="190" width="500" height="480" fill="url(#bp-grid)"/>
+            <g transform="translate(0 200)">
+            <path class="bp-line bp-draw" pathLength="1" d="M260 10 V466"/>
+            <path class="bp-line bp-draw" pathLength="1" d="M20 436 H496"/>
+            <path class="bp-line bp-draw" pathLength="1" d="M20 204 H496"/>
+            <path class="bp-dim" d="M52 452 H468 M52 446 V458 M468 446 V458"/>
+            <text class="bp-dim-t" x="260" y="470" text-anchor="middle">B</text>
+            <path class="bp-dim" d="M486 204 V436 M480 204 H492 M480 436 H492"/>
+            <text class="bp-dim-t" x="482" y="326" text-anchor="end">D</text>
+            <text class="bp-dim-t" x="268" y="24">CL</text>
+            </g></g>
+            <g class="bay-ship" transform="translate(0 200)">
+            <path class="bay-hull" pathLength="1" d="M52 204 V318 C52 380 92 436 150 436 H370 C428 436 468 380 468 318 V204"/>
+            <path class="bay-tank" d="M98 204 V330 C98 360 112 388 130 400 M422 204 V330 C422 360 408 388 390 400"/>
+            <g class="bay-cells">
+            <rect class="bay-cell" x="142" y="386" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="176" y="386" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="210" y="386" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="244" y="386" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="278" y="386" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="312" y="386" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="346" y="386" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="108" y="350" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="142" y="350" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="176" y="350" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="210" y="350" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="244" y="350" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="278" y="350" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="312" y="350" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="346" y="350" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="380" y="350" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="108" y="314" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="142" y="314" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="176" y="314" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="210" y="314" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="244" y="314" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="278" y="314" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="312" y="314" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="346" y="314" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="380" y="314" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="108" y="278" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="142" y="278" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="176" y="278" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="210" y="278" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="244" y="278" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="278" y="278" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="312" y="278" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="346" y="278" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="380" y="278" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="108" y="242" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="142" y="242" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="176" y="242" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="210" y="242" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="244" y="242" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="278" y="242" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="312" y="242" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="346" y="242" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="380" y="242" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="108" y="206" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="142" y="206" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="176" y="206" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="210" y="206" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="244" y="206" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="278" y="206" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="312" y="206" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="346" y="206" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="380" y="206" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="74" y="156" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="108" y="156" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="142" y="156" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="176" y="156" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="210" y="156" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="244" y="156" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="278" y="156" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="312" y="156" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="346" y="156" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="380" y="156" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="414" y="156" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="74" y="120" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="108" y="120" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="142" y="120" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="176" y="120" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="210" y="120" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="244" y="120" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="278" y="120" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="312" y="120" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="346" y="120" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="380" y="120" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="414" y="120" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="74" y="84" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="108" y="84" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="142" y="84" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="176" y="84" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="210" y="84" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="244" y="84" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="278" y="84" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="312" y="84" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="346" y="84" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="380" y="84" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="414" y="84" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="74" y="48" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="108" y="48" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="142" y="48" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="176" y="48" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="210" y="48" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="244" y="48" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="278" y="48" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="312" y="48" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="346" y="48" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="380" y="48" width="32" height="34" rx="2"/>
+            <rect class="bay-cell" x="414" y="48" width="32" height="34" rx="2"/>
+            </g>
+            <rect class="bay-stack-fill" x="105" y="45" width="38" height="148"/>
+            <g class="bay-cover">
+            <rect x="106" y="192" width="98" height="10" rx="2"/>
+            <rect x="208" y="192" width="104" height="10" rx="2"/>
+            <rect x="316" y="192" width="98" height="10" rx="2"/>
+            </g>
+            <path class="bay-stub" d="M80 191 V203 M100 191 V203 M420 191 V203 M440 191 V203"/>
+            <path class="bay-deck" pathLength="1" d="M40 204 H480"/>
+            <g class="bay-labels">
+            <text class="bay-label" x="22" y="407">02</text>
+            <text class="bay-label" x="22" y="371">04</text>
+            <text class="bay-label" x="22" y="335">06</text>
+            <text class="bay-label" x="22" y="299">08</text>
+            <text class="bay-label" x="22" y="263">10</text>
+            <text class="bay-label" x="22" y="227">12</text>
+            <text class="bay-label" x="22" y="177">82</text>
+            <text class="bay-label" x="22" y="141">84</text>
+            <text class="bay-label" x="22" y="105">86</text>
+            <text class="bay-label" x="22" y="69">88</text>
+            <text class="bay-label" x="90" y="460" text-anchor="middle">10</text>
+            <text class="bay-label bay-label--on" x="124" y="460" text-anchor="middle">08</text>
+            <text class="bay-label" x="158" y="460" text-anchor="middle">06</text>
+            <text class="bay-label" x="192" y="460" text-anchor="middle">04</text>
+            <text class="bay-label" x="226" y="460" text-anchor="middle">02</text>
+            <text class="bay-label" x="260" y="460" text-anchor="middle">00</text>
+            <text class="bay-label" x="294" y="460" text-anchor="middle">01</text>
+            <text class="bay-label" x="328" y="460" text-anchor="middle">03</text>
+            <text class="bay-label" x="362" y="460" text-anchor="middle">05</text>
+            <text class="bay-label" x="396" y="460" text-anchor="middle">07</text>
+            <text class="bay-label" x="430" y="460" text-anchor="middle">09</text>
+            </g>
+            <path class="bay-stack" pathLength="1" d="M105 45 H143 V193 H105 Z"/>
+            <path class="bay-leader" pathLength="1" d="M124 44 V-22"/>
+            </g>
+            <g class="bay-card">
+            <rect x="10" y="6" width="480" height="172" rx="4"/>
+            <text class="bay-card-f" x="30" y="36">vessel.vdx</text>
+            <text class="bay-card-h" x="30" y="68">Row 08 · on deck · tiers 82–88</text>
+            <path class="bay-card-rule" d="M30 82 H470"/>
+            <text class="bay-card-l" x="30" y="109">Stack weight limit</text>
+            <text class="bay-card-u" x="470" y="109" text-anchor="end">tonnes</text>
+            <text class="bay-card-l" x="30" y="137">Height limit</text>
+            <text class="bay-card-u" x="470" y="137" text-anchor="end">metres</text>
+            <text class="bay-card-l" x="30" y="165">Reefer plugs</text>
+            <text class="bay-card-u" x="470" y="165" text-anchor="end">tiers, fore or aft</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <p class="section__eyebrow">The problem</p>
+        <h2 id="problem-title">Every system keeps its own copy of the ship</h2>
+        <p class="section__lede">Each terminal, carrier and planning system rebuilds the same ship from booklets, PDFs and spreadsheets. Every copy drifts a little, and the differences surface at the berth.</p>
+        <p class="visually-hidden">The same bay as four systems hold it:</p>
+        <ul class="copies">
+          <li>
+            <svg class="pic" viewBox="0 -16 160 130" aria-hidden="true">
+<path class="st" d="M14 64 V84 C14 101 26 112 43 112 H117 C134 112 146 101 146 84 V64"/>
+<rect class="cell" x="26" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="93" width="16" height="10" rx="2"/>
+<path class="ln-b" d="M8 64 H152"/>
+<rect class="ink" x="25" y="58" width="52" height="4" rx="2"/><rect class="ink" x="81" y="58" width="52" height="4" rx="2"/>
+<rect class="cell" x="26" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="47" width="16" height="10" rx="2"/>
+<rect class="stack" x="61" y="22" width="18" height="36" rx="2"/>
+<path class="stack-ln" d="M70.0 18 V6"/><text class="tag" x="70.0" y="4" text-anchor="middle">? t</text>
+            </svg>
+            <p><b>Terminal system</b> Stack weight limit typed in wrong</p>
+          </li>
+          <li>
+            <svg class="pic" viewBox="0 -16 160 130" aria-hidden="true">
+<path class="st" d="M14 64 V84 C14 101 26 112 43 112 H117 C134 112 146 101 146 84 V64"/>
+<rect class="cell" x="26" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="93" width="16" height="10" rx="2"/>
+<path class="ln-b" d="M8 64 H152"/>
+<rect class="ink" x="25" y="58" width="52" height="4" rx="2"/><rect class="ink" x="81" y="58" width="52" height="4" rx="2"/>
+<rect class="cell" x="26" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="47" width="16" height="10" rx="2"/>
+<rect class="stack-ln dash" x="62" y="23" width="16" height="34" rx="2"/>
+            </svg>
+            <p><b>Planning centre</b> 45-ft positions missing</p>
+          </li>
+          <li>
+            <svg class="pic" viewBox="0 -16 160 130" aria-hidden="true">
+<path class="st" d="M14 64 V84 C14 101 26 112 43 112 H117 C134 112 146 101 146 84 V64"/>
+<rect class="cell" x="26" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="93" width="16" height="10" rx="2"/>
+<path class="ln-b" d="M8 64 H152"/>
+<rect class="ink" x="25" y="58" width="52" height="4" rx="2"/><rect class="ink" x="81" y="58" width="52" height="4" rx="2"/>
+<rect class="cell" x="26" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="47" width="16" height="10" rx="2"/>
+<rect class="stack" x="61" y="34" width="18" height="24" rx="2"/>
+<path class="stack-ln" d="M70.0 30 V18"/><text class="tag" x="70.0" y="14" text-anchor="middle">rev 4</text>
+            </svg>
+            <p><b>Next terminal</b> Last year’s revision, before a retrofit</p>
+          </li>
+          <li>
+            <svg class="pic" viewBox="0 -16 160 130" aria-hidden="true">
+<path class="st" d="M14 64 V84 C14 101 26 112 43 112 H117 C134 112 146 101 146 84 V64"/>
+<rect class="cell" x="26" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="93" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="69" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="81" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="93" width="16" height="10" rx="2"/>
+<path class="ln-b" d="M8 64 H152"/>
+<rect class="ink" x="25" y="58" width="52" height="4" rx="2"/><rect class="ink" x="81" y="58" width="52" height="4" rx="2"/>
+<rect class="cell" x="26" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="26" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="44" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="80" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="98" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="116" y="47" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="-13" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="-1" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="11" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="23" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="35" width="16" height="10" rx="2"/>
+<rect class="cell" x="62" y="47" width="16" height="10" rx="2"/>
+<rect class="stack" x="61" y="-14" width="18" height="72" rx="2"/>
+            </svg>
+            <p><b>Stowage software</b> Height in feet, read as metres</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--band" id="what" aria-labelledby="what-title">
+      <div class="wrap">
+        <p class="section__eyebrow">The solution</p>
+        <h2 id="what-title">What VDX is</h2>
+        <p class="section__lede">An open SMDG standard describing what a container vessel can carry, and where.</p>
+        <dl class="facts">
+          <div>
+            <dt>One file</dt>
+            <dd>The whole vessel profile travels as one <span class="nowrap">.vdx</span> file, by any channel.</dd>
+          </div>
+          <div>
+            <dt>A named source</dt>
+            <dd>Each file names the vessel, its revision and its source: the party that creates the file, usually the owner or operator.</dd>
+          </div>
+          <div>
+            <dt>Checked on import</dt>
+            <dd>Systems check the format automatically; a few rules need extra checks.</dd>
+          </div>
+          <div>
+            <dt>Open</dt>
+            <dd>Free to implement in any product, under the Apache License 2.0.</dd>
+          </div>
+        </dl>
+
+        <div class="compare">
+          <h3 id="compare-title">BAPLIE says what is stowed on a voyage. VDX describes the vessel itself.</h3>
+          <table aria-labelledby="compare-title">
+            <thead>
+              <tr><th scope="col"><span class="visually-hidden">Aspect</span></th><th scope="col">BAPLIE</th><th scope="col">VDX</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Answers</th><td>What is on board this voyage?</td><td>What can this vessel carry, and where?</td></tr>
+              <tr><th scope="row">Changes</th><td>Every port call</td><td>When the vessel changes</td></tr>
+              <tr><th scope="row">Lasts</th><td>One voyage leg</td><td>The ship's life, revision by revision</td></tr>
+              <tr><th scope="row">Sent by</th><td>The party working the vessel</td><td>The party that creates the file, usually the owner or operator</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits" aria-labelledby="benefits-title">
+      <div class="wrap">
+        <h2 id="benefits-title">Who benefits</h2>
+        <p class="section__lede">The same stack, seen from four desks.</p>
+        <ul class="desks">
+          <li class="desk desk--terminal">
+            <svg class="pic desk__pic" viewBox="0 0 160 120" aria-hidden="true">
+<path class="ln-b" d="M2 104 H60"/>
+<path class="ln" d="M60 108 H158" stroke-dasharray="6 4"/>
+<path class="ln-b" d="M16 104 V36 M44 104 V36 M10 36 H50 M30 36 V12 M6 28 H156"/>
+<path class="ln" d="M30 12 L6 28 M30 12 L156 28 M16 70 H44"/>
+<rect class="ink" x="100" y="25" width="16" height="6" rx="2"/>
+<path class="ln" d="M104 31 V50 M112 31 V50"/>
+<rect class="ink" x="96" y="50" width="24" height="4" rx="2"/>
+<path class="st" d="M66 82 V94 C66 104 72 110 82 110 H140 C150 110 156 104 156 94 V82"/>
+<rect class="cell" x="73" y="63" width="14" height="8" rx="2"/>
+<rect class="cell" x="73" y="73" width="14" height="8" rx="2"/>
+<rect class="cell" x="89" y="63" width="14" height="8" rx="2"/>
+<rect class="cell" x="89" y="73" width="14" height="8" rx="2"/>
+<rect class="cell" x="121" y="63" width="14" height="8" rx="2"/>
+<rect class="cell" x="121" y="73" width="14" height="8" rx="2"/>
+<rect class="cell" x="137" y="63" width="14" height="8" rx="2"/>
+<rect class="cell" x="137" y="73" width="14" height="8" rx="2"/>
+<rect class="cell" x="105" y="63" width="14" height="8" rx="2"/>
+<rect class="cell" x="105" y="73" width="14" height="8" rx="2"/>
+<rect class="stack" x="104" y="62" width="16" height="20" rx="2"/>
+<path class="ln-b" d="M62 82 H160"/>
+            </svg>
+            <div class="desk__text">
+              <h3>Terminals</h3>
+              <p class="desk__out">Check each vessel profile on import, not at the berth.</p>
+              <p>Plan from the same picture of the ship that the carrier holds.</p>
+            </div>
+          </li>
+          <li class="desk desk--carrier">
+            <svg class="pic desk__pic" viewBox="0 0 160 120" aria-hidden="true">
+<path class="st" d="M4 70 H156 L148 94 H22 Q10 94 4 80 Z"/>
+<rect class="st-d" x="12" y="34" width="18" height="36" rx="2"/>
+<path class="ln" d="M14 42 H28 M14 50 H28"/>
+<path class="ln-b" d="M21 34 V24"/>
+<rect class="cell" x="37" y="41" width="10" height="8" rx="2"/>
+<rect class="cell" x="37" y="51" width="10" height="8" rx="2"/>
+<rect class="cell" x="37" y="61" width="10" height="8" rx="2"/>
+<rect class="cell" x="49" y="41" width="10" height="8" rx="2"/>
+<rect class="cell" x="49" y="51" width="10" height="8" rx="2"/>
+<rect class="cell" x="49" y="61" width="10" height="8" rx="2"/>
+<rect class="cell" x="61" y="41" width="10" height="8" rx="2"/>
+<rect class="cell" x="61" y="51" width="10" height="8" rx="2"/>
+<rect class="cell" x="61" y="61" width="10" height="8" rx="2"/>
+<rect class="cell" x="73" y="41" width="10" height="8" rx="2"/>
+<rect class="cell" x="73" y="51" width="10" height="8" rx="2"/>
+<rect class="cell" x="73" y="61" width="10" height="8" rx="2"/>
+<rect class="cell" x="97" y="41" width="10" height="8" rx="2"/>
+<rect class="cell" x="97" y="51" width="10" height="8" rx="2"/>
+<rect class="cell" x="97" y="61" width="10" height="8" rx="2"/>
+<rect class="cell" x="109" y="41" width="10" height="8" rx="2"/>
+<rect class="cell" x="109" y="51" width="10" height="8" rx="2"/>
+<rect class="cell" x="109" y="61" width="10" height="8" rx="2"/>
+<rect class="cell" x="121" y="41" width="10" height="8" rx="2"/>
+<rect class="cell" x="121" y="51" width="10" height="8" rx="2"/>
+<rect class="cell" x="121" y="61" width="10" height="8" rx="2"/>
+<rect class="cell" x="133" y="41" width="10" height="8" rx="2"/>
+<rect class="cell" x="133" y="51" width="10" height="8" rx="2"/>
+<rect class="cell" x="133" y="61" width="10" height="8" rx="2"/>
+<rect class="cell" x="85" y="41" width="10" height="8" rx="2"/>
+<rect class="cell" x="85" y="51" width="10" height="8" rx="2"/>
+<rect class="cell" x="85" y="61" width="10" height="8" rx="2"/>
+<rect class="stack" x="84" y="40" width="12" height="30" rx="2"/>
+<path class="ln" d="M0 100 H160" stroke-dasharray="6 4"/>
+            </svg>
+            <div class="desk__text">
+              <h3>Carriers</h3>
+              <p class="desk__out">Describe each ship once; send the same file to every partner.</p>
+              <p>Each file states its revision, so partners can compare what they hold.</p>
+            </div>
+          </li>
+          <li class="desk desk--vendor">
+            <svg class="pic desk__pic" viewBox="0 0 160 120" aria-hidden="true">
+<rect class="st" x="14" y="8" width="132" height="86" rx="4"/>
+<rect class="cell" x="22" y="16" width="116" height="70" rx="2"/>
+<path class="ln-b" d="M80 94 V106 M58 108 H102"/>
+<path class="gr" d="M32 58 H128"/>
+<rect class="cell" x="39" y="31" width="10" height="7" rx="2"/>
+<rect class="cell" x="39" y="40" width="10" height="7" rx="2"/>
+<rect class="cell" x="39" y="49" width="10" height="7" rx="2"/>
+<rect class="cell" x="51" y="31" width="10" height="7" rx="2"/>
+<rect class="cell" x="51" y="40" width="10" height="7" rx="2"/>
+<rect class="cell" x="51" y="49" width="10" height="7" rx="2"/>
+<rect class="cell" x="75" y="31" width="10" height="7" rx="2"/>
+<rect class="cell" x="75" y="40" width="10" height="7" rx="2"/>
+<rect class="cell" x="75" y="49" width="10" height="7" rx="2"/>
+<rect class="cell" x="87" y="31" width="10" height="7" rx="2"/>
+<rect class="cell" x="87" y="40" width="10" height="7" rx="2"/>
+<rect class="cell" x="87" y="49" width="10" height="7" rx="2"/>
+<rect class="cell" x="99" y="31" width="10" height="7" rx="2"/>
+<rect class="cell" x="99" y="40" width="10" height="7" rx="2"/>
+<rect class="cell" x="99" y="49" width="10" height="7" rx="2"/>
+<rect class="cell" x="111" y="31" width="10" height="7" rx="2"/>
+<rect class="cell" x="111" y="40" width="10" height="7" rx="2"/>
+<rect class="cell" x="111" y="49" width="10" height="7" rx="2"/>
+<rect class="cell" x="63" y="31" width="10" height="7" rx="2"/>
+<rect class="cell" x="63" y="40" width="10" height="7" rx="2"/>
+<rect class="cell" x="63" y="49" width="10" height="7" rx="2"/>
+<rect class="stack" x="62" y="30" width="12" height="27" rx="2"/>
+<rect class="cell" x="45" y="62" width="10" height="7" rx="2"/>
+<rect class="cell" x="45" y="71" width="10" height="7" rx="2"/>
+<rect class="cell" x="57" y="62" width="10" height="7" rx="2"/>
+<rect class="cell" x="57" y="71" width="10" height="7" rx="2"/>
+<rect class="cell" x="69" y="62" width="10" height="7" rx="2"/>
+<rect class="cell" x="69" y="71" width="10" height="7" rx="2"/>
+<rect class="cell" x="81" y="62" width="10" height="7" rx="2"/>
+<rect class="cell" x="81" y="71" width="10" height="7" rx="2"/>
+<rect class="cell" x="93" y="62" width="10" height="7" rx="2"/>
+<rect class="cell" x="93" y="71" width="10" height="7" rx="2"/>
+<rect class="cell" x="105" y="62" width="10" height="7" rx="2"/>
+<rect class="cell" x="105" y="71" width="10" height="7" rx="2"/>
+<circle class="ink" cx="132" cy="18" r="13"/>
+<path d="M125 18 L130 23 L139 13" fill="none" stroke="var(--paper)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="desk__text">
+              <h3>Software vendors</h3>
+              <p class="desk__out">Build one VDX import alongside the formats you already read.</p>
+              <p>Your own data can travel in the file’s extensions folder and is kept when another system re-sends it.</p>
+            </div>
+          </li>
+          <li class="desk desk--architect">
+            <svg class="pic desk__pic" viewBox="0 0 160 120" aria-hidden="true">
+<path class="gr" d="M0 20 H160 M0 40 H160 M0 60 H160 M0 80 H160 M0 100 H160 M20 0 V120 M40 0 V120 M60 0 V120 M80 0 V120 M100 0 V120 M120 0 V120 M140 0 V120"/>
+<path class="ln" d="M80 6 V116" stroke-dasharray="8 4 2 4"/>
+<path class="ln" d="M22 76 V92 C22 104 32 112 46 112 H114 C128 112 138 104 138 92 V76"/>
+<path class="ln-b" d="M14 76 H146"/>
+<rect class="ink" x="50" y="72" width="34" height="4" rx="2"/>
+<rect class="stack" x="58" y="26" width="18" height="46" rx="2"/>
+<path class="stack-ln" d="M58 38 H76 M58 49 H76 M58 60 H76"/>
+<path class="dim" d="M58 18 H76 M58 14 V22 M76 14 V22 M88 26 V72 M84 26 H92 M84 72 H92"/>
+
+            </svg>
+            <div class="desk__text">
+              <h3>Shipyards, naval architects</h3>
+              <p class="desk__out">Deliver the profile with the ship, from the design drawings.</p>
+              <p>Metres, tonnes and one ship coordinate system: the numbers mean the same everywhere.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--band" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it works</h2>
+        <figure class="flow">
+          <svg class="flow__svg flow__svg--wide" viewBox="0 0 960 300" role="img" aria-labelledby="flow-title-w">
+            <title id="flow-title-w">The owner or operator packages the vessel profile as one .vdx file and sends it by any channel; each receiving system checks it on import, then uses it.</title>
+            <defs>
+              <marker id="arrow-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="flow__arrowhead" d="M0 0 L10 5 L0 10 z"/></marker>
+            </defs>
+            <g class="flow__num"><rect x="10" y="8" width="30" height="30" rx="2"/><rect x="240" y="8" width="30" height="30" rx="2"/><rect x="530" y="8" width="30" height="30" rx="2"/><rect x="750" y="8" width="30" height="30" rx="2"/></g>
+            <g class="flow__num-t"><text x="25" y="29" text-anchor="middle">1</text><text x="255" y="29" text-anchor="middle">2</text><text x="545" y="29" text-anchor="middle">3</text><text x="765" y="29" text-anchor="middle">4</text></g>
+
+            <g class="flow__box"><rect x="10" y="104" width="186" height="104" rx="4"/></g>
+            <text class="flow__h" x="103" y="150" text-anchor="middle">Owner or</text>
+            <text class="flow__h" x="103" y="176" text-anchor="middle">operator</text>
+            <path class="flow__line" d="M202 156 H232" marker-end="url(#arrow-w)"/>
+
+            <g class="flow__pkg"><rect x="240" y="60" width="258" height="196" rx="4"/></g>
+            <text class="flow__h" x="260" y="94">vessel.vdx</text>
+            <g class="flow__file flow__file--first"><rect x="258" y="108" width="222" height="32" rx="2"/></g>
+            <text class="flow__mono" x="270" y="129">manifest.json</text>
+            <g class="flow__file"><rect x="258" y="146" width="222" height="32" rx="2"/></g>
+            <text class="flow__mono" x="270" y="167">vessel/arrangement.json</text>
+            <g class="flow__file"><rect x="258" y="184" width="222" height="32" rx="2"/></g>
+            <text class="flow__mono" x="270" y="205">release-notes.md</text>
+            <text class="flow__t" x="260" y="242">Revision 5 of this vessel</text>
+
+            <path class="flow__line" d="M504 156 C620 156 650 74 768 74" marker-end="url(#arrow-w)"/>
+            <path class="flow__line" d="M504 156 C620 156 650 132 768 132" marker-end="url(#arrow-w)"/>
+            <path class="flow__line" d="M504 156 C620 156 650 190 768 190" marker-end="url(#arrow-w)"/>
+            <path class="flow__line flow__line--later" d="M504 156 C620 156 650 248 768 248" marker-end="url(#arrow-w)"/>
+            <text class="flow__t" x="560" y="286">By any channel</text>
+
+            <g class="flow__box">
+              <rect x="776" y="54" width="174" height="40" rx="4"/>
+              <rect x="776" y="112" width="174" height="40" rx="4"/>
+              <rect x="776" y="170" width="174" height="40" rx="4"/>
+            </g>
+            <g class="flow__box flow__box--later"><rect x="776" y="228" width="174" height="40" rx="4"/></g>
+            <text class="flow__t" x="788" y="80">Terminal (TOS)</text>
+            <text class="flow__t" x="788" y="138">Stowage planning</text>
+            <text class="flow__t" x="788" y="196">Partner carrier</text>
+            <text class="flow__t flow__t--later" x="788" y="254">Stability: later</text>
+            <g class="flow__ok"><circle cx="950" cy="54" r="10"/><path d="M945 54 L948.5 57.5 L955 50.5"/></g>
+            <g class="flow__ok"><circle cx="950" cy="112" r="10"/><path d="M945 112 L948.5 115.5 L955 108.5"/></g>
+            <g class="flow__ok"><circle cx="950" cy="170" r="10"/><path d="M945 170 L948.5 173.5 L955 166.5"/></g>
+            <text class="flow__t" x="776" y="292">Each checks on import</text>
+          </svg>
+
+          <svg class="flow__svg flow__svg--narrow" viewBox="0 0 340 602" role="img" aria-labelledby="flow-title-n">
+            <title id="flow-title-n">The owner or operator packages the vessel profile as one .vdx file and sends it by any channel; each receiving system checks it on import, then uses it.</title>
+            <defs>
+              <marker id="arrow-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="flow__arrowhead" d="M0 0 L10 5 L0 10 z"/></marker>
+            </defs>
+            <g class="flow__num"><rect x="0" y="6" width="28" height="28" rx="2"/><rect x="0" y="118" width="28" height="28" rx="2"/><rect x="0" y="336" width="28" height="28" rx="2"/><rect x="0" y="412" width="28" height="28" rx="2"/></g>
+            <g class="flow__num-t"><text x="14" y="26" text-anchor="middle">1</text><text x="14" y="138" text-anchor="middle">2</text><text x="14" y="356" text-anchor="middle">3</text><text x="14" y="432" text-anchor="middle">4</text></g>
+            <g class="flow__box"><rect x="40" y="6" width="280" height="62" rx="4"/></g>
+            <text class="flow__h" x="180" y="44" text-anchor="middle">Owner or operator</text>
+            <path class="flow__line" d="M180 74 V108" marker-end="url(#arrow-n)"/>
+            <g class="flow__pkg"><rect x="40" y="118" width="280" height="196" rx="4"/></g>
+            <text class="flow__h" x="58" y="150">vessel.vdx</text>
+            <g class="flow__file flow__file--first"><rect x="56" y="164" width="248" height="32" rx="2"/></g>
+            <text class="flow__mono" x="68" y="185">manifest.json</text>
+            <g class="flow__file"><rect x="56" y="202" width="248" height="32" rx="2"/></g>
+            <text class="flow__mono" x="68" y="223">vessel/arrangement.json</text>
+            <g class="flow__file"><rect x="56" y="240" width="248" height="32" rx="2"/></g>
+            <text class="flow__mono" x="68" y="261">release-notes.md</text>
+            <text class="flow__t" x="58" y="298">Revision 5 of this vessel</text>
+            <path class="flow__line" d="M180 320 V402" marker-end="url(#arrow-n)"/>
+            <text class="flow__t" x="196" y="366">By any channel</text>
+            <g class="flow__box">
+              <rect x="40" y="412" width="136" height="54" rx="4"/>
+              <rect x="184" y="412" width="136" height="54" rx="4"/>
+              <rect x="40" y="488" width="136" height="54" rx="4"/>
+            </g>
+            <g class="flow__box flow__box--later"><rect x="184" y="488" width="136" height="54" rx="4"/></g>
+            <text class="flow__t" x="108" y="445" text-anchor="middle">Terminal (TOS)</text>
+            <text class="flow__t" x="252" y="445" text-anchor="middle">Stowage planning</text>
+            <text class="flow__t" x="108" y="521" text-anchor="middle">Partner carrier</text>
+            <text class="flow__t flow__t--later" x="252" y="521" text-anchor="middle">Stability: later</text>
+            <g class="flow__ok"><circle cx="176" cy="412" r="10"/><path d="M171 412 L174.5 415.5 L181 408.5"/></g>
+            <g class="flow__ok"><circle cx="320" cy="412" r="10"/><path d="M315 412 L318.5 415.5 L325 408.5"/></g>
+            <g class="flow__ok"><circle cx="176" cy="488" r="10"/><path d="M171 488 L174.5 491.5 L181 484.5"/></g>
+            <text class="flow__t" x="180" y="580" text-anchor="middle">Each receiver checks on import</text>
+          </svg>
+
+          <ol class="steps">
+            <li><span class="num" aria-hidden="true">1</span><h3>Describe the vessel once</h3><p>The owner or operator writes the profile from its own data.</p></li>
+            <li><span class="num" aria-hidden="true">2</span><h3>Package it</h3><p>Everything goes into one <span class="nowrap">.vdx</span> file that states its revision.</p></li>
+            <li><span class="num" aria-hidden="true">3</span><h3>Send it</h3><p>By any channel; when the ship changes, send a new revision.</p></li>
+            <li><span class="num" aria-hidden="true">4</span><h3>Each receiver checks on import</h3><p>Systems check the file automatically before they use it.</p></li>
+          </ol>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="lifecycle" aria-labelledby="lifecycle-title">
+      <div class="wrap">
+        <h2 id="lifecycle-title">Shipyard to stowage plan</h2>
+        <p class="section__lede">A profile follows the ship from the yard to every terminal it calls at.</p>
+        <div class="track">
+          <p class="track__entry"><b>Ship already in service?</b> Its profile can be made from existing drawings and data. It then joins the track at Delivered.</p>
+          <ol class="track__stops">
+            <li>
+              <svg class="pic track__pic" viewBox="0 0 96 64" aria-hidden="true">
+<path class="ln-b" d="M2 61 H94"/>
+<path class="ln-b" d="M14 61 V10 M82 61 V10 M8 10 H88"/>
+<path class="ln" d="M8 16 H88 M14 30 L22 16 M82 30 L74 16"/>
+<rect class="ink" x="40" y="16" width="16" height="6" rx="2"/>
+<path class="ln" d="M44 22 V34 M52 22 V34"/>
+<path class="st" d="M26 44 H70 L64 58 H32 Z"/>
+<path class="ln" d="M38 44 V38 H58 V44"/>
+              </svg>
+              <h3>Built at the yard</h3>
+              <p>The yard prepares the profile data from the design drawings.</p>
+            </li>
+            <li>
+              <svg class="pic track__pic" viewBox="0 0 96 64" aria-hidden="true">
+<path class="st" d="M2 40 H94 L87 54 H16 Q7 54 2 46 Z"/>
+<rect class="st-d" x="8" y="16" width="12" height="24" rx="2"/>
+<path class="ln-b" d="M14 16 V9"/>
+<rect class="cell" x="26.5" y="26.5" width="8" height="6" rx="2"/>
+<rect class="cell" x="26.5" y="33.5" width="8" height="6" rx="2"/>
+<rect class="cell" x="35.5" y="26.5" width="8" height="6" rx="2"/>
+<rect class="cell" x="35.5" y="33.5" width="8" height="6" rx="2"/>
+<rect class="cell" x="44.5" y="26.5" width="8" height="6" rx="2"/>
+<rect class="cell" x="44.5" y="33.5" width="8" height="6" rx="2"/>
+<rect class="cell" x="62.5" y="26.5" width="8" height="6" rx="2"/>
+<rect class="cell" x="62.5" y="33.5" width="8" height="6" rx="2"/>
+<rect class="cell" x="71.5" y="26.5" width="8" height="6" rx="2"/>
+<rect class="cell" x="71.5" y="33.5" width="8" height="6" rx="2"/>
+<rect class="cell" x="80.5" y="26.5" width="8" height="6" rx="2"/>
+<rect class="cell" x="80.5" y="33.5" width="8" height="6" rx="2"/>
+<rect class="stack-s" x="53.5" y="26.5" width="8" height="13" rx="2"/>
+<path class="ln" d="M0 60 H96" stroke-dasharray="5 4"/>
+              </svg>
+              <h3>Delivered</h3>
+              <p>The owner or operator issues revision 1 and holds the master copy.</p>
+            </li>
+            <li>
+              <svg class="pic track__pic" viewBox="0 0 96 64" aria-hidden="true">
+<path class="st" d="M6 16 H24 L32 24 V50 H6 Z"/>
+<path class="ln" d="M24 16 V24 H32"/>
+<path class="ln" d="M11 23 H19 M11 28 H27 M11 33 H27 M11 38 H27 M11 43 H22"/>
+<path class="ln" d="M36 33 C50 33 50 13 62 13 M36 33 H62 M36 33 C50 33 50 53 62 53"/>
+<path class="ink" d="M62 9 L68 13 L62 17 Z M62 29 L68 33 L62 37 Z M62 49 L68 53 L62 57 Z"/>
+<rect class="st" x="70" y="6" width="22" height="14" rx="2"/>
+<rect class="st" x="70" y="26" width="22" height="14" rx="2"/>
+<rect class="st" x="70" y="46" width="22" height="14" rx="2"/>
+              </svg>
+              <h3>Shared</h3>
+              <p>With terminals, planning centres and software, by any channel.</p>
+            </li>
+            <li>
+              <svg class="pic track__pic" viewBox="0 0 96 64" aria-hidden="true">
+<path class="ln-b" d="M2 61 H54"/>
+<path class="ln-b" d="M12 61 V22 M30 61 V22 M8 22 H34 M4 15 H62 M20 22 V5"/>
+<path class="ln" d="M20 5 L4 15 M20 5 L62 15"/>
+<path class="ln" d="M46 15 V30 M50 15 V30"/>
+<rect class="ink" x="42" y="30" width="12" height="3" rx="2"/>
+<rect class="st" x="58" y="30" width="34" height="22" rx="2"/>
+<path class="ln" d="M75 52 V58 M68 59 H82"/>
+<path class="ln-b" d="M67 41 L73 47 L84 36"/>
+              </svg>
+              <h3>Checked on import</h3>
+              <p>Each terminal checks the profile before it plans the call.</p>
+            </li>
+            <li>
+              <svg class="pic track__pic" viewBox="0 0 96 64" aria-hidden="true">
+<path class="st" d="M2 26 H78 L71 42 H16 Q7 42 2 34 Z"/>
+<rect class="st-d" x="8" y="6" width="12" height="20" rx="2"/>
+<path class="ln" d="M28 26 V16 H66 V26 M40 16 V26 M53 16 V26"/>
+<path class="ln" d="M0 48 H70" stroke-dasharray="5 4"/>
+<g transform="rotate(-40 80 46)"><rect class="st-d" x="62" y="43" width="26" height="6" rx="2"/><path class="st-d" d="M86 38 H96 V43 H91 V49 H96 V54 H86 Z"/></g>
+              </svg>
+              <h3>Retrofit or sale</h3>
+              <p>A retrofit means a new revision; a new owner starts its own.</p>
+            </li>
+          </ol>
+          <div class="owners">
+            <h3 class="owners__title">Who holds the master copy</h3>
+            <ol class="owners__band">
+              <li class="owners__seg owners__seg--yard"><span>Shipyard</span></li>
+              <li class="owners__gap owners__gap--deliver"><span class="visually-hidden">Hand-over at delivery, not decided yet</span></li>
+              <li class="owners__seg owners__seg--owner"><span>Owner or operator</span>
+                <b class="owners__flag owners__flag--r1"><span>Rev. 1</span></b>
+                <b class="owners__flag owners__flag--r6"><span>Rev. 6</span></b>
+              </li>
+              <li class="owners__gap owners__gap--sale"><span class="owners__sale">Sale</span><span class="visually-hidden">: hand-over not decided yet</span></li>
+              <li class="owners__seg owners__seg--new"><span>New owner</span></li>
+            </ol>
+            <p class="owners__note">Flags mark revisions: the owner or operator issues revision 1; after a retrofit, revision 6 reaches every terminal. A new owner starts its own. Dashed hand-overs are not decided yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section section--band" id="profile" aria-labelledby="profile-title">
+      <div class="wrap">
+        <h2 id="profile-title">What's in a profile</h2>
+        <p class="section__lede">A profile describes the vessel stack by stack. Each stack must give its row, deck or hold, tier range and accepted container lengths; the rest is optional.</p>
+        <div class="anatomy">
+          <svg class="pic anatomy__pic" viewBox="0 0 370 346" role="img" aria-labelledby="anatomy-title">
+            <title id="anatomy-title">One deck stack, tiers 82 to 88, with its six kinds of data marked</title>
+            <path class="gr" d="M40 342 H290"/>
+            <path class="ln" d="M78 325 V342 M246 325 V342"/>
+            <rect class="anatomy__cover" x="62" y="315" width="200" height="10" rx="2"/>
+            <rect class="cell" x="74" y="90" width="176" height="52" rx="2"/>
+            <rect class="cell" x="74" y="146" width="86" height="52" rx="2"/>
+            <rect class="cell" x="164" y="146" width="86" height="52" rx="2"/>
+            <rect class="cell" x="74" y="202" width="86" height="52" rx="2"/>
+            <rect class="cell" x="164" y="202" width="86" height="52" rx="2"/>
+            <rect class="cell" x="74" y="258" width="86" height="52" rx="2"/>
+            <rect class="cell" x="164" y="258" width="86" height="52" rx="2"/>
+            <rect class="stack" x="70" y="86" width="184" height="226" rx="4"/>
+            <path class="anatomy__dim" d="M70 28 H254 M70 21 V35 M254 21 V35"/>
+            <path class="anatomy__dim" d="M276 312 V86 M270 312 H282 M270 86 H282"/>
+            <path class="ln-b" d="M162 44 V70"/>
+            <path class="ink" d="M153 68 L162 83 L171 68 Z"/>
+            <g class="ink"><rect x="56" y="222" width="8" height="12" rx="1.5"/><rect x="56" y="278" width="8" height="12" rx="1.5"/></g>
+            <path class="ln" d="M50 225 H56 M50 231 H56 M50 281 H56 M50 287 H56"/>
+            <g class="anatomy__scale">
+              <path d="M288 116 H294 M288 172 H294 M288 228 H294 M288 284 H294"/>
+              <text x="298" y="116">88</text><text x="298" y="172">86</text><text x="298" y="228">84</text><text x="298" y="284">82</text>
+            </g>
+            <path class="anatomy__dim" d="M320 116 H326 V284 H320"/>
+            <g class="anatomy__leads">
+              <path d="M0 46 H104 V28 M0 228 H48 M0 320 H58 M370 57 H162 M370 200 H326 M370 302 H276"/>
+              <circle cx="104" cy="28" r="3"/><circle cx="48" cy="228" r="3"/><circle cx="59" cy="320" r="3"/>
+              <circle cx="162" cy="57" r="3"/><circle cx="326" cy="200" r="3"/><circle cx="276" cy="302" r="3"/>
+            </g>
+          </svg>
+          <ul class="anatomy__list">
+            <li class="anatomy__l anatomy__l--lengths"><svg class="anatomy__key" viewBox="0 0 24 24" aria-hidden="true"><path class="dim" d="M3 12 H21 M3 7 V17 M21 7 V17"/></svg><p><b>Container lengths</b> 20, 40, 45&nbsp;ft and more, bay by bay.</p></li>
+            <li class="anatomy__l anatomy__l--tiers"><svg class="anatomy__key" viewBox="0 0 24 24" aria-hidden="true"><path class="dim" d="M14 4 H19 V20 H14"/><path class="tick" d="M5 4 H9 M5 12 H9 M5 20 H9"/></svg><p><b>Tier range</b> The tiers it spans, in ISO numbering.</p></li>
+            <li class="anatomy__l anatomy__l--plugs"><svg class="anatomy__key" viewBox="0 0 24 24" aria-hidden="true"><rect class="fill" x="11" y="6" width="8" height="12" rx="1.5"/><path class="pin" d="M5 9 H11 M5 15 H11"/></svg><p><b>Reefer plugs</b> Powered tiers, at the fore or aft end.</p></li>
+            <li class="anatomy__l anatomy__l--weight"><svg class="anatomy__key" viewBox="0 0 24 24" aria-hidden="true"><path class="pin pin--b" d="M12 3 V13"/><path class="fill" d="M6 12 L12 21 L18 12 Z"/></svg><p><b>Stack weight limit</b> Static, in tonnes.</p></li>
+            <li class="anatomy__l anatomy__l--height"><svg class="anatomy__key" viewBox="0 0 24 24" aria-hidden="true"><path class="dim" d="M12 3 V21 M7 3 H17 M7 21 H17"/></svg><p><b>Height limit</b> In metres, from the stack base.</p></li>
+            <li class="anatomy__l anatomy__l--covers"><svg class="anatomy__key" viewBox="0 0 24 24" aria-hidden="true"><rect class="cover" x="2" y="9" width="20" height="6" rx="1.5"/></svg><p><b>Hatch covers</b> Above and below, and which move first.</p></li>
+          </ul>
+        </div>
+
+        <h3 class="chips-title">Built on standards you already use</h3>
+        <ul class="chips">
+          <li><span class="nowrap">ISO 9711-1</span> bay, row and tier numbering</li>
+          <li>SMDG Recommendation 01 deck tiers</li>
+          <li>ISO 6346 length codes</li>
+          <li>IMO and ENI numbers</li>
+          <li>Metres and tonnes</li>
+        </ul>
+
+        <h3 class="scope-title" id="scope-title">What version 1.0 covers</h3>
+        <div class="scope" role="group" aria-labelledby="scope-title">
+          <div class="scope__col scope__col--in">
+            <h4>In 1.0</h4>
+            <ul>
+              <li>Vessel identity and revision</li>
+              <li>The bay, row and tier grid</li>
+              <li>Stack limits, reefer plugs, hatch covers</li>
+            </ul>
+          </div>
+          <div class="scope__col scope__col--later">
+            <h4>Later</h4>
+            <ul>
+              <li>Hydrostatic and stability data</li>
+              <li>Dangerous-goods constraints: not yet scheduled</li>
+            </ul>
+          </div>
+          <div class="scope__col scope__col--out">
+            <h4>Out of scope</h4>
+            <ul>
+              <li>Cargo and voyage data: that is BAPLIE</li>
+              <li>Lashing results and sea-condition limits</li>
+              <li>Certificates and class records</li>
+            </ul>
+          </div>
+        </div>
+        <p class="scope__note">Pre-1.0: details may still change before release.</p>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="wrap">
+        <h2 id="roadmap-title">Roadmap</h2>
+        <ol class="road">
+          <li class="road__item road__item--done">
+            <p class="road__status">Done</p>
+            <h3>Designed with the industry</h3>
+            <p>Bangkok panel (<time datetime="2025-04">April 2025</time>), kick-off with 35 contributors (<time datetime="2025-12">December 2025</time>), format shown at SMDG#80 in Shanghai (<time datetime="2026-09">September 2026</time>).</p>
+          </li>
+          <li class="road__item road__item--now">
+            <p class="road__status">Next · <time datetime="2026-12">December 2026</time></p>
+            <h3>VDX 1.0</h3>
+            <p>Planned: version 1.0.0 released and the specification opened to the public.</p>
+          </li>
+          <li class="road__item road__item--later">
+            <p class="road__status">Later · after 1.0</p>
+            <h3>Prove and extend</h3>
+            <p>Hydrostatic data, a conformance suite, a hosted test-bed and language SDKs.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--band" id="resources" aria-labelledby="resources-title">
+      <div class="wrap">
+        <h2 id="resources-title">Resources</h2>
+        <p class="section__lede">These links open when the specification goes public at 1.0.</p>
+        <ul class="links">
+          <li><a href="https://github.com/smdg-org/vdx-specification">Specification</a> <span>The full text of the standard.</span></li>
+          <li><a href="https://github.com/smdg-org/vdx-specification/tree/main/schema">JSON Schemas</a> <span>Machine-readable definitions of the format.</span></li>
+          <li><a href="https://github.com/smdg-org/vdx-specification/tree/main/examples">Examples</a> <span>Two small sample profiles.</span></li>
+          <li><a href="https://github.com/smdg-org/vdx-specification/blob/main/CHANGELOG.md">Changelog</a> <span>Every change, release by release.</span></li>
+          <li id="white-paper"><b>White paper: One Vessel, One Profile</b> <span>Coming December 2026.</span>
+            </li>
+        </ul>
+
+        <h3 class="faq-title">Questions</h3>
+        <div class="faq">
+          <details>
+            <summary>What does it cost? Do we need to join SMDG?</summary>
+            <p>VDX is free to implement under the Apache License 2.0, in any product. The ISO standards it cites are sold separately. Membership: [to be confirmed].</p>
+          </details>
+          <details>
+            <summary>Is our vessel data made public?</summary>
+            <p>No. VDX defines the file, not where it is stored or who receives it. You choose the channel.</p>
+          </details>
+          <details>
+            <summary>Can more than one party publish a profile for the same ship?</summary>
+            <p>The owner or operator keeps the master copy. Others, such as a terminal or a software vendor, can publish their own. Each file names its source, so copies from different sources are kept apart.</p>
+          </details>
+          <details>
+            <summary>Who holds the file for a chartered ship?</summary>
+            <p>[To be confirmed by the working group.]</p>
+          </details>
+          <details>
+            <summary>How do ships already in service get a profile?</summary>
+            <p>A profile can be created from existing drawings and data. Who creates it: [to be confirmed].</p>
+          </details>
+          <details>
+            <summary>Does "accountable" mean liable?</summary>
+            <p>Each file names the party accountable for its data as its source. What that means legally: [to be confirmed].</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="implementers" aria-labelledby="implementers-title">
+      <div class="wrap">
+        <h2 id="implementers-title">For implementers</h2>
+        <p class="section__lede">The detail behind this page, for software teams.</p>
+        <div class="faq faq--impl">
+          <details>
+            <summary>Inside a <code>.vdx</code> package</summary>
+            <p>A <code>.vdx</code> file is a constrained ZIP archive of JSON documents, notes and media. The manifest lists every other file with its SHA-256 hash, so a receiver can detect corruption.</p>
+            <ul class="tree">
+              <li><code>manifest.json</code> <span class="tag">Always present, always first</span>
+                <p>Vessel identifiers (IMO, ENI, or yard and hull number), vessel names, the producer (the party that creates the file, usually the owner or operator; a carrier or terminal uses its SMDG code, others a stable key) and revision, and the file inventory.</p></li>
+              <li><code>vessel/arrangement.json</code> <span class="tag">Optional</span>
+                <p>The container arrangement: what the vessel can carry and where.</p></li>
+              <li><code>vessel/hydrostatics.json</code> <span class="tag">Reserved</span>
+                <p>Hydrostatic and stability data. The path is fixed; the data model is still being defined.</p></li>
+              <li><code>media/</code>
+                <p>Photographs, technical drawings and diagrams.</p></li>
+              <li><code>release-notes.md</code>
+                <p>What changed in this revision.</p></li>
+              <li><code>extensions/</code>
+                <p>Producer-specific content. VDX will never define a file here, and a receiver that does not use it keeps it when re-sending the package.</p></li>
+            </ul>
+          </details>
+          <details>
+            <summary>Stack fields</summary>
+            <p>Each container stack in <code>vessel/arrangement.json</code> can carry:</p>
+            <dl class="fields">
+              <div><dt><code>iso_row</code>, <code>stowage_location</code></dt><dd>Row label and placement: <code>hold</code>, <code>deck</code> or <code>open_hold</code>.</dd></div>
+              <div><dt><code>start_tier</code>, <code>end_tier</code></dt><dd>Tier range, ISO 9711-1 and SMDG Recommendation 01. Required.</dd></div>
+              <div><dt><code>loadable_types</code></dt><dd>One entry per container length (<code>iso_length_code</code>, ISO 6346) and ISO bay. A length not listed cannot be stowed.</dd></div>
+              <div><dt><code>max_weight_static</code></dt><dd>Static stack weight limit, in tonnes.</dd></div>
+              <div><dt><code>max_stack_height</code>, <code>base_height</code></dt><dd>Height limit from the stack base, and the base above the keel, in metres.</dd></div>
+              <div><dt><code>lcg</code>, <code>tcg</code></dt><dd>Longitudinal and transverse centres of gravity, in metres.</dd></div>
+              <div><dt><code>reefer</code></dt><dd>Power supplies: <code>start_tier</code>, <code>end_tier</code>, <code>plug_position</code> (<code>fore</code> or <code>aft</code>).</dd></div>
+              <div><dt><code>hatch_covers_above</code>, <code>hatch_covers_below</code></dt><dd>Covers obstructing the stack; cover dependencies say which must move first.</dd></div>
+              <div><dt><code>mix_stow_allowed</code></dt><dd>Whether a 40-ft or longer container may sit on two 20-ft containers.</dd></div>
+            </dl>
+            <p>Shared fields can be overridden per length and bay. The arrangement needs at least one stack, and each stack requires <code>id</code>, <code>iso_row</code>, <code>stowage_location</code>, <code>start_tier</code>, <code>end_tier</code> and at least one <code>loadable_types</code> entry. Everything else is optional, so a grid-only profile is valid.</p>
+          </details>
+          <details>
+            <summary>Checking a file</summary>
+            <p>The manifest and arrangement are defined by JSON Schemas (draft 2020-12), so the format can be checked automatically with any validator. Some rules compare one field with another, which a schema cannot express; the specification states them, and they need additional checks. The hydrostatics schema does not exist yet.</p>
+          </details>
+          <details>
+            <summary>Versions and revisions</summary>
+            <p>The format follows <a href="https://semver.org">Semantic Versioning</a>:</p>
+            <dl class="semver">
+              <div><dt><span class="semver__n">1.0.<b>1</b></span></dt><dd>Patch: clarifications only, no schema changes.</dd></div>
+              <div><dt><span class="semver__n">1.<b>1</b>.0</span></dt><dd>Minor: new optional fields. A 1.0 reader can still read a 1.1 file and ignores what it does not know; checking the new fields needs the 1.1 schema.</dd></div>
+              <div><dt><span class="semver__n"><b>2</b>.0.0</span></dt><dd>Major: breaking changes. Readers reject major versions they do not support.</dd></div>
+            </dl>
+            <p>A vessel's revision (<code>provenance.version</code>) is the producer's own label, an opaque string. Its identity is producer, vessel reference and version together, so revisions are compared only between files from the same producer for the same vessel.</p>
+          </details>
+          <details>
+            <summary>Examples and tools</summary>
+            <p>The specification repository holds two small unpacked examples: <code>minimal-arrangement-only</code> (one stack, grid only) and <code>full-with-hydrostatics</code> (five stacks with geometry, weight limits, reefer plugs and hatch covers; its hydrostatics file is a placeholder). Scripts check the schemas and examples. A tool to build <code>.vdx</code> packages is planned, so there are no packaged examples yet.</p>
+            <p>A conformance suite, a hosted test-bed and language SDKs are planned after 1.0.</p>
+          </details>
+          <details>
+            <summary>How decisions are made</summary>
+            <p>From version 1.0, proposals are discussed in public and pass by lazy consensus: a proposal goes ahead unless someone raises a reasoned objection within the review window. Each domain object is signed off by both the business and the technical sub-groups.</p>
+            <p>Every change traces to an issue, a pull request and a changelog entry. Each repository has three administrators from three different member organisations.</p>
+          </details>
+          <details>
+            <summary>Out of scope, and why</summary>
+            <ul class="ruled">
+              <li>Stowage plans and cargo data: what is on board for a voyage is carried by BAPLIE.</li>
+              <li>Dynamic and sea-condition limits: these are the output of a lashing calculation.</li>
+              <li>Loading condition, ballast, draught and voyage particulars: they change every voyage.</li>
+              <li>Certificates, class records and ownership: they belong to other systems.</li>
+              <li>How a file is delivered, authenticated or stored: a deployment choice.</li>
+              <li>Vessels other than container-carrying ones.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ink" id="involved" aria-labelledby="involved-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="involved-title">Get involved</h2>
+          <p>The SMDG VDX Working Group builds VDX. Help shape it before 1.0.</p>
+          <p class="backers">Backed by: [to be confirmed]</p>
+          <div class="cta-row">
+            <a class="btn btn--light" href="https://smdg.org">Visit SMDG</a>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/company/smdg-ship-message-design-group">Follow SMDG on LinkedIn</a>
+          </div>
+          <p class="contact">Contact: [address to be confirmed]</p>
+        </div>
+        <div>
+          <h3>One ask for each of you</h3>
+          <dl class="asks">
+            <div><dt>Terminals</dt><dd>Send us a vessel that breaks your import today.</dd></div>
+            <div><dt>Carriers</dt><dd>Share one real vessel profile to test against.</dd></div>
+            <div><dt>Software vendors</dt><dd>Plan a first VDX import and tell us what is missing.</dd></div>
+            <div><dt>Shipyards, naval architects</dt><dd>Check the stack model against your drawings.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="footer-logo" src="assets/smdg-logo.png" alt="SMDG" width="126" height="30">
+        <p>The VDX specification is maintained by the SMDG VDX Working Group and licensed under the <a href="https://github.com/smdg-org/vdx-specification/blob/main/LICENSE">Apache License 2.0</a>.</p>
+      </div>
+      <ul class="site-footer__links">
+        <li><a href="https://smdg.org">smdg.org</a></li>
+        <li><a href="https://smdg.org/contact/">Contact</a></li>
+        <li><a href="https://smdg.org/legal-notice/">Legal notice</a></li>
+      </ul>
+      <p class="site-footer__copy">© SMDG e.V.</p>
+    </div>
+  </footer>
+</body>
+</html>
