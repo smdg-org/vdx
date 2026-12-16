@@ -1177,6 +1177,7 @@
           <li><a href="https://github.com/smdg-org/vdx-specification/tree/main/schema">JSON Schemas</a> <span>Machine-readable definitions of the format.</span></li>
           <li><a href="https://github.com/smdg-org/vdx-specification/tree/main/examples">Examples</a> <span>Two small sample profiles.</span></li>
           <li><a href="https://github.com/smdg-org/vdx-specification/blob/main/CHANGELOG.md">Changelog</a> <span>Every change, release by release.</span></li>
+          <li><a href="https://vdxviewer.com/" target="_blank" rel="noopener">VDX Viewer</a> <span>Free online checker and viewer, provided by TEDIVO.</span></li>
           <li id="white-paper"><a href="#">White paper: One Vessel, One Profile</a> <span>Published December 2026.</span>
             </li>
         </ul>
@@ -1241,7 +1242,7 @@
               <div><dt><code>iso_row</code>, <code>stowage_location</code></dt><dd>Row label and placement: <code>hold</code>, <code>deck</code> or <code>open_hold</code>.</dd></div>
               <div><dt><code>start_tier</code>, <code>end_tier</code></dt><dd>Tier range, ISO 9711-1 and SMDG Recommendation 01. Required.</dd></div>
               <div><dt><code>loadable_types</code></dt><dd>One entry per container length (<code>iso_length_code</code>, ISO 6346) and ISO bay. A length not listed cannot be stowed.</dd></div>
-              <div><dt><code>max_weight_static</code></dt><dd>Static stack weight limit, in tonnes.</dd></div>
+              <div><dt><code>weight_limits</code></dt><dd>Static weight limits in tonnes, one per footprint: the fore and aft ends of the stack (<code>end_fore</code>, <code>end_aft</code>), the fore and aft 20ft sub-stacks (<code>gap_fore</code>, <code>gap_aft</code>) and the whole stack (<code>total</code>). Set on the stack only.</dd></div>
               <div><dt><code>max_stack_height</code>, <code>base_height</code></dt><dd>Height limit from the stack base, and the base above the keel, in metres.</dd></div>
               <div><dt><code>lcg</code>, <code>tcg</code></dt><dd>Longitudinal and transverse centres of gravity, in metres.</dd></div>
               <div><dt><code>reefer</code></dt><dd>Power supplies: <code>start_tier</code>, <code>end_tier</code>, <code>plug_position</code> (<code>fore</code> or <code>aft</code>).</dd></div>
@@ -1252,7 +1253,7 @@
           </details>
           <details>
             <summary>Checking a file</summary>
-            <p>The manifest and arrangement are defined by JSON Schemas (draft 2020-12), so the format can be checked automatically with any validator. Some rules compare one field with another, which a schema cannot express; the specification states them, and they need additional checks. The hydrostatics schema does not exist yet.</p>
+            <p>The manifest and arrangement are defined by JSON Schemas (draft 2020-12), so the format can be checked automatically with any validator. To check a file in the browser and see its bays, top and side views, use the free <a href="https://vdxviewer.com/" target="_blank" rel="noopener">VDX Viewer</a>. Some rules compare one field with another, which a schema cannot express; the specification states them, and they need additional checks. The hydrostatics schema does not exist yet.</p>
           </details>
           <details>
             <summary>Versions and revisions</summary>
