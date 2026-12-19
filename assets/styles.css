@@ -645,6 +645,14 @@ h2:has(+ figure), h2:has(+ .figure) { margin-bottom: 1.5rem; }
 .links a, .links b { font-weight: 700; font-size: var(--fs-17); min-width: 11rem; }
 .links span { color: var(--muted); font-size: var(--fs-15); }
 
+@supports (grid-template-columns: subgrid) {
+  @media (min-width: 40rem) {
+    .links { display: grid; grid-template-columns: max-content 1fr; column-gap: 2rem; }
+    .links li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: normal; align-items: baseline; }
+    .links a, .links b { min-width: 0; }
+  }
+}
+
 .faq-title { margin-top: clamp(2.5rem, 5vw, 3.5rem); font-size: var(--fs-20); }
 .faq { border-top: 1px solid var(--line); max-width: 48rem; }
 .faq details { border-bottom: 1px solid var(--line); }
