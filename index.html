@@ -58,7 +58,7 @@
           <p class="hero__lede">Describe a container vessel once, in one open file every terminal, carrier and planning system can read and check.</p>
           <p class="chip">Version 1.0 · December 2026</p>
           <div class="cta-row">
-            <a class="btn btn--primary" href="https://github.com/smdg-org/vdx-specification">Read the specification</a>
+            <a class="btn btn--primary" href="https://github.com/smdg-org/vdx-specification/tree/v1.0.0">Read the specification</a>
             <a class="btn btn--outline" href="https://smdg.org/working-groups/vessel-profile-white-papers/">Read the white paper</a>
           </div>
         </div>
@@ -1177,10 +1177,10 @@
         <h2 id="resources-title">Resources</h2>
         <p class="section__lede">The specification, schemas and examples are public on GitHub.</p>
         <ul class="links">
-          <li><a href="https://github.com/smdg-org/vdx-specification">Specification</a> <span>The full text of the standard.</span></li>
-          <li><a href="https://github.com/smdg-org/vdx-specification/tree/main/schema">JSON Schemas</a> <span>Machine-readable definitions of the format.</span></li>
-          <li><a href="https://github.com/smdg-org/vdx-specification/tree/main/examples">Examples</a> <span>Two small sample profiles.</span></li>
-          <li><a href="https://github.com/smdg-org/vdx-specification/blob/main/CHANGELOG.md">Changelog</a> <span>Every change, release by release.</span></li>
+          <li><a href="https://github.com/smdg-org/vdx-specification/tree/v1.0.0">Specification</a> <span>The full text of the standard.</span></li>
+          <li><a href="https://github.com/smdg-org/vdx-specification/tree/v1.0.0/schema">JSON Schemas</a> <span>Machine-readable definitions of the format.</span></li>
+          <li><a href="https://github.com/smdg-org/vdx-specification/tree/v1.0.0/examples">Examples</a> <span>Two small sample profiles.</span></li>
+          <li><a href="https://github.com/smdg-org/vdx-specification/blob/v1.0.0/CHANGELOG.md">Changelog</a> <span>Every change, release by release.</span></li>
           <li><a href="https://vdxviewer.com/" target="_blank" rel="noopener">VDX Viewer</a> <span>Free online checker and viewer, provided by TEDIVO.</span></li>
           <li id="white-paper"><a href="https://smdg.org/working-groups/vessel-profile-white-papers/">White paper: One Vessel, One Profile</a> <span>Published December 2026.</span></li>
         </ul>
@@ -1258,7 +1258,7 @@
             <summary>Versions and revisions</summary>
             <p>The format follows <a href="https://semver.org">Semantic Versioning</a>:</p>
             <dl class="semver">
-              <div><dt><span class="semver__n">1.0.<b>1</b></span></dt><dd>Patch: clarifications only, no schema changes.</dd></div>
+              <div><dt><span class="semver__n">1.0.<b>1</b></span></dt><dd>Patch: editorial fixes only. The same files stay valid, and no requirement changes.</dd></div>
               <div><dt><span class="semver__n">1.<b>1</b>.0</span></dt><dd>Minor: new optional fields. A 1.0 reader can still read a 1.1 file and ignores what it does not know; checking the new fields needs the 1.1 schema.</dd></div>
               <div><dt><span class="semver__n"><b>2</b>.0.0</span></dt><dd>Major: breaking changes. Readers reject major versions they do not support.</dd></div>
             </dl>
@@ -1266,13 +1266,13 @@
           </details>
           <details>
             <summary>Examples and tools</summary>
-            <p>The specification repository holds two small unpacked examples: <code>minimal-arrangement-only</code> (one stack, grid only) and <code>full-with-hydrostatics</code> (five stacks with geometry, weight limits, reefer plugs and hatch covers; its hydrostatics file is a placeholder). Scripts check the schemas and examples. A tool to build <code>.vdx</code> packages is planned, so there are no packaged examples yet.</p>
+            <p>The specification repository holds two small examples, both as unpacked JSON and as packaged <code>.vdx</code> files: <code>minimal-arrangement-only</code> (one stack, grid only) and <code>full-arrangement</code> (five stacks with geometry, weight limits, reefer plugs and hatch covers). Scripts check the schemas and examples and build the packages.</p>
             <p>A conformance suite, a hosted test-bed and language SDKs are planned after 1.0.</p>
           </details>
           <details>
             <summary>How decisions are made</summary>
             <p>From version 1.0, proposals are discussed in public and pass by lazy consensus: a proposal goes ahead unless someone raises a reasoned objection within the review window. Each domain object is signed off by both the business and the technical sub-groups.</p>
-            <p>Every change traces to an issue, a pull request and a changelog entry. Each repository has three administrators from three different member organisations.</p>
+            <p>Every change traces to an issue, a pull request and a changelog entry. Changes to the specification need review by the working group's code owners.</p>
           </details>
           <details>
             <summary>Out of scope, and why</summary>
